@@ -7,17 +7,17 @@
 
 #define PATTERN "roygbv"
 
-constexpr int pattern_size = sizeof(PATTERN) - 1;
 constexpr std::string_view pattern = PATTERN PATTERN;
+constexpr std::size_t pattern_size = pattern.size() / 2;
 
 static void solve(std::string_view input)
 {
   auto timer = std::chrono::steady_clock::now();
-  int pos = 0;
-  int moved = 0;
+  std::size_t pos = 0;
+  std::size_t moved = 0;
   for (auto c : input)
   {
-    int found = pattern.find(c, pos + 1);
+    std::size_t found = pattern.find(c, pos + 1);
     moved += found - pos;
     pos = found % pattern_size;
   }
